@@ -11,9 +11,10 @@ npm run dev        # http://localhost:3000
 npm run build      # production build (every page is pre-built static HTML)
 npm start          # serve the production build
 npm run typecheck
+npm run lint
 ```
 
-Requires Node 22. Vercel detects it as a Next.js project automatically.
+Requires Node 22. The site is hosted on Netlify, which builds and deploys every push to `main` (settings in `netlify.toml`). GitHub Actions runs lint, build and typecheck on each push (`.github/workflows/ci.yml`).
 
 ## Add a workshop (no code)
 
@@ -51,7 +52,7 @@ public/assets/           brand logos, partner college logos, illustrations
 - **Partner pages (offers, logos, stats, quotes):** `lib/partners.ts`.
 - **Contact details, socials, navigation:** `lib/site.ts`.
 - **Colours:** the tokens at the top of `styles/theme.css`.
-- **Contact form:** posts to `app/api/enquiry/route.ts`. Set `ENQUIRY_WEBHOOK_URL` in Vercel to forward submissions to your CRM, Google Sheet, Zapier or Slack.
+- **Contact form:** posts to `app/api/enquiry/route.ts`. Set `ENQUIRY_WEBHOOK_URL` in Netlify (Project configuration → Environment variables) to forward submissions to your CRM, Google Sheet, Zapier or Slack.
 - **Brochures:** put the PDFs in `public/brochures/` and set their paths in `lib/programs.ts` (`brochures`).
 
 ## Performance
@@ -69,3 +70,8 @@ public/assets/           brand logos, partner college logos, illustrations
 - **Program URLs** come from `slug` in `lib/programs.ts` (use `programPath()`). If a slug changes, add a permanent redirect in `next.config.ts`.
 - **Crawl files**: `app/sitemap.ts`, `app/robots.ts` and `/llms.txt` (`app/llms.txt/route.ts`, a plain-text brief for AI assistants) are generated from the same data.
 - **After launch**: verify the domain in Google Search Console and Bing Webmaster Tools and submit `https://nunnari.academy/sitemap.xml`.
+
+## Security
+
+- **Headers**: `next.config.ts` sends a Content-Security-Policy, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` with every page. The policy lists every outside origin the site loads (today only the YouTube player). When you add a third-party script such as analytics, add its origin there or the browser will block it.
+- **Contact form**: a hidden honeypot field plus a limit of 5 submissions per address in 10 minutes (`app/api/enquiry/route.ts`).

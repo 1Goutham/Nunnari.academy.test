@@ -25,7 +25,8 @@ export default function Globe({ dark = false }: { dark?: boolean }) {
     for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996; pts.push([Math.cos(th) * r, y, Math.sin(th) * r]); }
     const ll = (la: number, lo: number): [number, number, number] => { const a = (la * Math.PI) / 180, b = (lo * Math.PI) / 180; return [Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)]; };
     const arcs = PLACES.map((p) => [ll(...CBE), ll(...p)] as const);
-    let W = 0, H = 0, R = 0, raf = 0, visible = false, t0 = performance.now();
+    let W = 0, H = 0, R = 0, raf = 0, visible = false;
+    const t0 = performance.now();
     const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
     const dot = dark ? "221, 214, 248" : "91, 75, 196", arcC = dark ? "195, 188, 235" : "91, 75, 196";
     const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; R = Math.min(W, H) * 0.4; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); if (reduced) draw(0); };
