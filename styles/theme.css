@@ -879,7 +879,7 @@ h1, h2, h3, h4 { color: var(--text); }
 .btn--ghost:hover { border-color: var(--ink); }
 .link { color: var(--ink); }
 .link:hover { color: var(--brand); }
-.hero .grad { color: var(--lilac-2); -webkit-text-fill-color: var(--lilac-2); }
+.hero .grad { color: #5F51AE; -webkit-text-fill-color: #5F51AE; }
 .hero .lead strong, .lead strong { color: var(--ink); }
 .tag { color: var(--brand); }
 .company__where, .event__top .card__meta { color: var(--dim); }
