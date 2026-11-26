@@ -1838,6 +1838,9 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
 /* (a filter, not opacity: the glows animate their own opacity, which would override a static value) */
 .stage__figure .fx { filter: opacity(0); transition: filter .6s ease; }
 .stage__figure[data-ready] .fx { filter: opacity(1); }
+/* phones: the photo alone. The masked light layers (visor, lens, glows) cost over a second of paint on a mid-range
+   phone and held back the largest paint until the script ran; hidden, their mask files are never fetched either. */
+@media (max-width: 760px) { .stage__figure .fx { display: none; } }
 
 /* the week grid follows the program's length */
 .vg-weeks__grid { grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); }
