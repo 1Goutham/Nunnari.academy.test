@@ -1,0 +1,13 @@
+# Netlify build settings (the same values as the site's UI settings, kept here so they are versioned).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Files in public/ are served straight from Netlify's CDN, so their headers are set here
+# (next.config.ts headers cover the pages). 30 days, not "immutable": these file names carry no
+# content hash, so a replaced logo must still reach returning visitors.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+    X-Content-Type-Options = "nosniff"

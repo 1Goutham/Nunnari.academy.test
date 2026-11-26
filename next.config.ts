@@ -26,6 +26,34 @@ const legacy: Record<string, string> = {
   "/programs/advanced-ai-leadership": "/programs/advanced-genai-leadership",
 };
 
+/*
+ * Security headers, sent with every response.
+ * The CSP allows only what the site loads: its own files, the YouTube player and its thumbnails.
+ * Scripts and styles keep 'unsafe-inline' because the pages are static (no per-request nonce) and Next.js
+ * inlines its page data. When a third-party script is added (analytics, a chat widget), list its origin here.
+ */
+const isDev = process.env.NODE_ENV === "development";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://i.ytimg.com",
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  "frame-src https://www.youtube-nocookie.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -34,7 +62,11 @@ const nextConfig: NextConfig = {
     return Object.entries(legacy).map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
-    return [{ source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // 30 days, not "immutable": these file names carry no content hash (netlify.toml sets the same on Netlify's CDN)
+      { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+    ];
   },
 };
 
