@@ -10,6 +10,7 @@ import { Cta, PageHero } from "@/components/ui/Blocks";
 import { getWorkshop, getWorkshops } from "@/lib/workshops";
 import { fmtDate, fmtDay, fmtTime, youtubeId } from "@/lib/format";
 import { whenOf } from "@/lib/when";
+import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,7 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // description: the workshop's own line, then the facts (type, date, mode, speaker) so every page has a full, unique snippet
   const facts = `${w.type} on ${fmtDate(w.start)}, ${w.mode}${w.speaker ? `, with ${w.speaker.split(",")[0]}` : ""}.`;
   const desc = w.description ? `${w.description.replace(/\.?$/, ".")} ${facts}` : `${w.title}: a Nunnari Academy ${facts} Watch the recording and read the summary.`;
-  return pageMeta({ title: `${w.title} | ${w.type}`, description: desc.length > 160 ? `${desc.slice(0, 157).replace(/\s+\S*$/, "")}…` : desc, path: `/workshops/${w.slug}`, type: "article" });
+  // a short line gets the series named after it, so the snippet is never thin
+  const full = desc.length < 120 ? `${desc} Part of Nunnari Academy's AI workshop series.` : desc;
+  // title: "<workshop> | <type> | Nunnari Academy" while it fits in ~60 characters; a long workshop name drops the type, then the site name
+  const brand = ` | ${site.name}`;
+  const title = `${w.title} | ${w.type}`.length + brand.length <= 60 ? { title: `${w.title} | ${w.type}` } : w.title.length + brand.length <= 60 ? { title: w.title } : { title: w.title, absoluteTitle: true };
+  return pageMeta({ ...title, description: full.length > 160 ? `${full.slice(0, 157).replace(/\s+\S*$/, "")}…` : full, path: `/workshops/${w.slug}`, type: "article" });
 }
 
 export default async function WorkshopPage({ params }: { params: Promise<{ slug: string }> }) {
