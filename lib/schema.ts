@@ -1,6 +1,6 @@
 import type { QA } from "@/components/ui/Accordion";
 import { site } from "./site";
-import { programs, programPath, programList, type ProgramKey } from "./programs";
+import { programs, programPath, programList, programWeeks, type ProgramKey } from "./programs";
 import { toolIcons } from "./toolIcons";
 
 /*
@@ -66,10 +66,10 @@ export const course = (key: ProgramKey) => {
     provider: { "@id": ORG_ID },
     inLanguage: ["en", "ta"],
     educationalLevel: level[key],
-    timeRequired: "P12W",
+    timeRequired: `P${programWeeks(key)}W`,
     audience: { "@type": "EducationalAudience", audienceType: p.facts[0].title },
     teaches: [...p.outcomes.map((o) => o.title), ...p.tools.concat(p.packages).map((k) => toolIcons[k]?.title).filter(Boolean)],
-    hasCourseInstance: mode[key].map((m) => ({ "@type": "CourseInstance", courseMode: m, courseWorkload: "P12W", inLanguage: ["en", "ta"] })),
+    hasCourseInstance: mode[key].map((m) => ({ "@type": "CourseInstance", courseMode: m, courseWorkload: `P${programWeeks(key)}W`, inLanguage: ["en", "ta"] })),
   };
 };
 

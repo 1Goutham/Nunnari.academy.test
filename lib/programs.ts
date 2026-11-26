@@ -32,6 +32,9 @@ const faqFacts: Record<ProgramKey, { name: string; weeks: number; what: string; 
   premium: { name: "Advanced GenAI & Leadership", weeks: 8, what: "Advanced GenAI & Leadership is an 8-week Nunnari Academy program for experienced professionals, technical leaders and C-suite executives. It is led by senior engineers, technology leaders and industry experts, with live sessions online or offline.", who: "Experienced professionals, technical leaders and C-suite executives.", prior: "Yes. It is built for experienced professionals and technical leaders, with sessions led by senior engineers, technology leaders and industry experts.", mode: "Both online and offline. Talk to our team to find the batch that suits you." },
 };
 
+/** Program length in weeks (also read by the Course structured data). */
+export const programWeeks = (key: ProgramKey) => faqFacts[key].weeks;
+
 const toolNames = (keys: string[]) => keys.map((k) => toolIcons[k]?.title ?? k).join(", ");
 
 function faqFor(key: ProgramKey): QA[] {
