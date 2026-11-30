@@ -52,7 +52,7 @@ public/assets/           brand logos, partner college logos, illustrations
 - **Partner pages (offers, logos, stats, quotes):** `lib/partners.ts`.
 - **Contact details, socials, navigation:** `lib/site.ts`.
 - **Colours:** the tokens at the top of `styles/theme.css`.
-- **Contact form:** posts to `app/api/enquiry/route.ts`. Set `ENQUIRY_WEBHOOK_URL` in Netlify (Project configuration → Environment variables) to forward submissions to your CRM, Google Sheet, Zapier or Slack.
+- **Contact form:** posts to `app/api/enquiry/route.ts`, which forwards each submission (name, email, phone, message, topic, page, receivedAt, consent) to `ENQUIRY_WEBHOOK_URL`. In production that is Rocket's webhook, `https://rocket.nunnari.academy/api/proxy/api/v1/webhooks/website?token=<secret>` (Rocket feature 017: the enquiry becomes a lead a rep calls). Set it in Netlify as a plain variable on all contexts (the plan refuses scoped or secret variables); without it, submissions only reach the function log. The form has a required consent checkbox because Rocket records consent on every lead.
 - **Brochures:** put the PDFs in `public/brochures/` and set their paths in `lib/programs.ts` (`brochures`).
 
 ## Performance

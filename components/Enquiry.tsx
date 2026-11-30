@@ -12,10 +12,12 @@ export const useEnquiry = () => useContext(EnquiryContext);
 
 type Status = "idle" | "sending" | "done" | "error";
 const EMPTY = { name: "", email: "", phone: "", message: "" };
+const CONSENT_TEXT = "I agree to be contacted about Nunnari Academy programs";
 
 /**
- * Site-wide contact form (doc 1.2): Name, Email, Phone (required) and an optional message,
- * validated with regex, submitted with "Schedule A Call". After a successful submission it shows
+ * Site-wide contact form (doc 1.2): Name, Email, Phone (required), an optional message and a
+ * consent checkbox (required: Rocket, the lead platform the form posts to, records consent on
+ * every lead), validated with regex, submitted with "Schedule A Call". After a successful submission it shows
  * "Our Experts will reach you within 24 to 48 hours" and then returns to its original state.
  * Any element with data-enquire="Topic" opens it (Talk to us, Enroll Now, Become a Partner, Register…).
  */
@@ -24,13 +26,14 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [topic, setTopic] = useState("General enquiry");
   const [values, setValues] = useState(EMPTY);
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>("idle");
   const resetT = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const reset = useCallback(() => {
-    setValues(EMPTY); setErrors({}); setTouched({}); setStatus("idle");
+    setValues(EMPTY); setConsent(false); setErrors({}); setTouched({}); setStatus("idle");
   }, []);
 
   const open = useCallback((t?: string) => {
@@ -60,15 +63,20 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
   const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const next = { ...values, [k]: e.target.value };
     setValues(next);
-    if (touched[k]) setErrors(validate(next));
+    if (touched[k]) setErrors(validate({ ...next, consent }));
   };
-  const blur = (k: keyof typeof EMPTY) => () => { setTouched((t) => ({ ...t, [k]: true })); setErrors(validate(values)); };
+  const blur = (k: keyof typeof EMPTY) => () => { setTouched((t) => ({ ...t, [k]: true })); setErrors(validate({ ...values, consent })); };
+  const tick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setConsent(e.target.checked);
+    setTouched((t) => ({ ...t, consent: true }));
+    setErrors(validate({ ...values, consent: e.target.checked }));
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const errs = validate(values);
+    const errs = validate({ ...values, consent });
     setErrors(errs);
-    setTouched({ name: true, email: true, phone: true, message: true });
+    setTouched({ name: true, email: true, phone: true, message: true, consent: true });
     if (Object.keys(errs).length) {
       ref.current?.querySelector<HTMLInputElement>(`[name=${Object.keys(errs)[0]}]`)?.focus();
       return;
@@ -79,7 +87,7 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
       const r = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, topic, page: pathname, website }),
+        body: JSON.stringify({ ...values, consent, topic, page: pathname, website }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.ok) {
@@ -140,6 +148,14 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
                 <label htmlFor="f-msg">A short message to us <span className="muted">(optional)</span></label>
                 <textarea id="f-msg" name="message" value={values.message} onChange={set("message")} onBlur={blur("message")} maxLength={1000} />
                 {err("message") && <small className="field__error">{err("message")}</small>}
+              </div>
+              <div className={`field field--check${err("consent") ? " field--error" : ""}`}>
+                <label htmlFor="f-consent">
+                  <input id="f-consent" name="consent" type="checkbox" checked={consent} onChange={tick}
+                    aria-invalid={!!err("consent")} aria-describedby={err("consent") ? "e-consent" : undefined} />
+                  <span>{CONSENT_TEXT} <span aria-hidden="true">*</span></span>
+                </label>
+                {err("consent") && <small className="field__error" id="e-consent">{err("consent")}</small>}
               </div>
               {/* honeypot */}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />

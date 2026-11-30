@@ -535,6 +535,8 @@ dialog.modal[open] { animation: in-up .35s var(--ease); }
 .field input::placeholder { color: var(--dim); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--lilac-2); box-shadow: 0 0 0 4px rgb(123 111 208 / 20%); }
 .field--error input, .field--error textarea { border-color: var(--err); }
+.field--check label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; }
+.field--check input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; padding: 0; border-radius: 5px; accent-color: var(--brand); flex: none; }
 .field__error { color: var(--err); font-size: .8rem; }
 .field__error a { color: inherit; text-decoration: underline; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
