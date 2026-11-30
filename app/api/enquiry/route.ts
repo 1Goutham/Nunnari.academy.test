@@ -4,7 +4,10 @@ import { validate, normalisePhone, type Enquiry } from "@/lib/validate";
 /**
  * Receives enquiry / "Schedule A Call" submissions.
  * Set ENQUIRY_WEBHOOK_URL (Netlify → Project configuration → Environment variables) to forward each
- * submission as JSON to your CRM, Google Sheet (Apps Script), Zapier/Make, Slack, etc.
+ * submission as JSON. In production it is Rocket's webhook,
+ * https://rocket.nunnari.academy/api/proxy/api/v1/webhooks/website?token=<secret>, which turns
+ * the enquiry into a lead a rep calls (Rocket feature 017). Any other receiver (a Google Sheet,
+ * Zapier, Slack) works the same way.
  * Without it, submissions are written to the server log (Netlify → Logs → Functions) so nothing is lost silently.
  */
 /*
@@ -58,6 +61,8 @@ export async function POST(req: Request) {
     topic: String(body.topic || "General enquiry").slice(0, 160),
     page: String(body.page || "").slice(0, 200),
     receivedAt: new Date().toISOString(),
+    // Always true here: validate() refused the submission otherwise. Rocket requires it.
+    consent: body.consent === true,
   };
 
   const hook = process.env.ENQUIRY_WEBHOOK_URL;
