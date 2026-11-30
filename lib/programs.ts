@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/Icon";
 import type { QA } from "@/components/ui/Accordion";
 import { toolIcons } from "./toolIcons";
+import { faq as aiEngineeringFaq } from "./aiEngineering";
 
 export type ProgramKey = "recorded" | "regular" | "premium";
 
@@ -28,7 +29,7 @@ const FAQ_CATS = [{ key: "program", label: "Program" }, { key: "eligibility", la
 
 const faqFacts: Record<ProgramKey, { name: string; weeks: number; what: string; who: string; prior: string; mode: string }> = {
   recorded: { name: "GenAI Essentials", weeks: 4, what: "GenAI Essentials is a 4-week, self-paced online AI program from Nunnari Academy for school and college students who are new to AI. Through recorded sessions in English and Tamil, learners build AI fundamentals, complete hands-on projects and finish with a portfolio.", who: "School and college students who are new to AI.", prior: "No. It is built for learners who are completely new to AI.", mode: "Online, as recorded sessions you can follow at your own pace." },
-  regular: { name: "AI Engineering", weeks: 4, what: "AI Engineering is a 4-week, instructor-led Generative AI and Agentic AI program from Nunnari Academy for beginners, aspiring professionals and career switchers. Learners practise with industry tools and build real-world projects and a portfolio, online or offline.", who: "Beginners, aspiring professionals and career switchers who want practical, industry-relevant skills in Generative AI and Agentic AI.", prior: "No. It starts with a strong foundation in AI before moving on to building with it.", mode: "Both online and offline. Talk to our team to find the batch that suits you." },
+  regular: { name: "AI Engineering", weeks: 12, what: "AI Engineering is a 12-week, instructor-led program from Nunnari Academy, taught live online in Tamil and English. Learners build 11 projects across LLM apps, production RAG, fine-tuning and agents, and finish with a deployed AI agent.", who: "Fresh graduates who want an AI engineering role, IT engineers with 0 to 3 years of experience moving into AI, and developers who want production AI skills.", prior: "No prior AI experience is needed, but you need basic Python. There is a short screening test before you join.", mode: "Online: live classes on weekday evenings, 7:00 to 9:00 PM IST, with a recording of every class." },
   premium: { name: "Advanced GenAI & Leadership", weeks: 8, what: "Advanced GenAI & Leadership is an 8-week Nunnari Academy program for experienced professionals, technical leaders and C-suite executives. It is led by senior engineers, technology leaders and industry experts, with live sessions online or offline.", who: "Experienced professionals, technical leaders and C-suite executives.", prior: "Yes. It is built for experienced professionals and technical leaders, with sessions led by senior engineers, technology leaders and industry experts.", mode: "Both online and offline. Talk to our team to find the batch that suits you." },
 };
 
@@ -54,7 +55,7 @@ function faqFor(key: ProgramKey): QA[] {
 
 const stack: Record<ProgramKey, { packages: string[]; tools: string[] }> = {
   recorded: { packages: ["numpy", "pandas", "scikitlearn", "plotly"], tools: ["python", "jupyter", "googlecolab", "streamlit", "claude", "googlegemini"] },
-  regular: { packages: ["langchain", "langgraph", "crewai", "huggingface", "pandas", "numpy"], tools: ["python", "ollama", "claude", "googlegemini", "n8n", "fastapi", "docker", "github"] },
+  regular: { packages: ["langchain", "langgraph", "huggingface"], tools: ["python", "googlegemini", "claude", "ollama", "fastapi", "streamlit", "docker", "github"] },
   premium: { packages: ["pytorch", "huggingface", "langgraph", "crewai", "keras", "opencv"], tools: ["python", "claude", "mistralai", "ollama", "gradio", "docker", "github"] },
 };
 
@@ -90,35 +91,37 @@ export const programs: Record<ProgramKey, Program> = {
     tools: stack.recorded.tools,
     skills: { core: ["4 Weeks", "GenAI Essentials"], chips: ["Fundamentals", "Hands-on projects", "Recorded", "School & college students", "Online", "English & Tamil"], lead: "Build foundational AI skills and real projects alongside your studies, at a pace that suits you." },
   },
+  // AI Engineering has its own page (app/programs/ai-engineering) built from lib/aiEngineering.ts;
+  // these fields feed the cards, menus, share image, structured data and /llms.txt.
   regular: {
     key: "regular",
     slug: "ai-engineering",
     num: "02",
     name: "AI Engineering",
-    short: "Beginners & career switchers",
-    title: ["Move beyond AI fundamentals.", "Learn to build with AI."],
-    lead: "Instructor-led Generative and Agentic AI for beginners and career switchers.",
+    short: "Graduates & early-career engineers",
+    title: ["Become an AI engineer", "in 12 weeks."],
+    lead: "Build 11 projects, deploy your own AI agent, and get placement support, taught live by Navaneeth Malingan.",
     art: "regular",
     facts: [
-      { icon: "user", title: "Beginners & career switchers", sub: "" },
-      { icon: "clock", title: "4 Weeks", sub: "Instructor-led" },
-      { icon: "monitor", title: "Online / Offline", sub: "Live + hands-on" },
+      { icon: "user", title: "Graduates & early-career engineers", sub: "" },
+      { icon: "clock", title: "12 Weeks", sub: "Instructor-led" },
+      { icon: "monitor", title: "Online", sub: "Live + hands-on" },
     ],
     forWho: [
-      { icon: "cap", title: "Beginners", text: "Start from the basics and build real GenAI and agentic AI projects, with guided support at every step." },
-      { icon: "briefcase", title: "Career switchers", text: "Move into GenAI and Agentic AI roles with hands-on projects and a portfolio that shows your skills." },
+      { icon: "cap", title: "Fresh graduates", text: "BE, BTech, MCA, BSc CS and similar graduates who want an AI engineering role." },
+      { icon: "briefcase", title: "IT engineers moving into AI", text: "Engineers with 0 to 3 years of experience, and developers who want production AI skills." },
     ],
     outcomes: [
-      { icon: "book", title: "Learn", text: "Build a strong foundation in GenAI and Agentic AI with clear, structured sessions." },
-      { icon: "code", title: "Practice", text: "Apply every concept through hands-on exercises with industry tools." },
-      { icon: "layers", title: "Build", text: "Create real-world projects and a portfolio that shows your skills." },
-      { icon: "rocket", title: "Impact", text: "Gain industry readiness and access to career opportunities." },
+      { icon: "book", title: "LLM apps", text: "Build LLM apps on any major provider and switch between them." },
+      { icon: "layers", title: "RAG", text: "Build, evaluate and improve a production RAG system, and know when to fine-tune." },
+      { icon: "cpu", title: "Agents", text: "Build single and multi-agent systems with LangGraph and MCP, with guardrails." },
+      { icon: "rocket", title: "Deploy", text: "Test, trace, deploy and cost an AI application, ending in a deployed capstone." },
     ],
-    faqCats: FAQ_CATS,
-    faq: faqFor("regular"),
+    faqCats: [],
+    faq: aiEngineeringFaq,
     packages: stack.regular.packages,
     tools: stack.regular.tools,
-    skills: { core: ["4 Weeks", "AI Engineering"], chips: ["Intermediate", "Hands-on projects", "Live classes", "Beginners & career switchers", "Online / Offline", "English & Tamil"], lead: "Gain in-demand skills, build a portfolio, and get guidance to start your journey in GenAI and Agentic AI." },
+    skills: { core: ["12 Weeks", "AI Engineering"], chips: ["11 projects", "Deployed capstone", "Live classes", "Graduates & early-career engineers", "Online", "Tamil & English"], lead: "Build real AI systems the way we build them for clients at Nunnari Labs: LLM apps, production RAG, fine-tuned models, agents and deployment." },
   },
   premium: {
     key: "premium",

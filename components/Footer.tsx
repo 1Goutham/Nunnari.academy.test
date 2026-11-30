@@ -7,7 +7,7 @@ const cols = [
   { title: "Programs", links: [["/programs/genai-essentials", "GenAI Essentials"], ["/programs/ai-engineering", "AI Engineering"], ["/programs/advanced-genai-leadership", "Advanced GenAI & Leadership"], ["/programs", "All programs"]] },
   { title: "Partner with us", links: [["/partner/institutions", "Institutions"], ["/partner/corporates", "Corporates"]] },
   { title: "Explore", links: [["/explore#workshops", "Workshops"], ["/explore#testimonials", "Testimonials"], ["/explore#community", "Community"], ["/#company", "Nunnari Labs & DeepWeaver"]] },
-  { title: "Support", links: [["/help", "Help & contact"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/refund", "Refund policy"]] },
+  { title: "Support", links: [["/help", "Help & Contact"], ["/terms", "Terms & Conditions"], ["/privacy", "Privacy Policy"], ["/refund", "Refund Policy"]] },
 ];
 
 export default function Footer() {
