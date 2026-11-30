@@ -68,12 +68,16 @@ const mobile = (i: number) => ({ mx: 1.5 + i * 8.2, my: i % 2 ? 51 + (i % 3) * 3
 
 /**
  * Who we are: an explorable collage of our own photos with the three chapters in a card at its centre.
- * Move the pointer to pan (with depth), drag on touch; it drifts slowly when idle. The chapters advance
- * on their own (a thin timer under the active tab; paused on hover); choosing one brings its photos
- * forward, and clicking a photo opens its chapter. Still under reduced motion.
+ * On wide screens the section pins while you scroll through it, and the scroll moves the card from one
+ * chapter to the next (the tab bars fill with your progress; a tab click scrolls to its chapter), so every
+ * visitor who scrolls past reads all three. Each chapter's photos come forward in turn. The collage pans
+ * with the pointer (with depth) and drifts when idle. On phones the chapters are stacked, all visible.
  */
 export default function WhoWeAre() {
   const [active, setActive] = useState<ChapterId>("mission");
+  const [stacked, setStacked] = useState(false); // phones: all chapters shown, no pin
+  const root = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
@@ -121,7 +125,40 @@ export default function WhoWeAre() {
     return () => { io.disconnect(); f.removeEventListener("pointermove", move); f.removeEventListener("pointerdown", down); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cancelAnimationFrame(raf); };
   }, []);
 
-  const next = () => setActive((a) => chapters[(chapters.findIndex((c) => c.id === a) + 1) % chapters.length].id);
+  // scroll drives the chapter: progress through the pinned stretch, split into three equal parts
+  useEffect(() => {
+    const r = root.current, pn = pin.current;
+    if (!r || !pn) return;
+    const mq = matchMedia("(max-width: 760px)");
+    const bars = Array.from(r.querySelectorAll<HTMLElement>(".who__bar > i"));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (mq.matches) return;
+      const rect = r.getBoundingClientRect(), range = Math.max(1, r.offsetHeight - pn.offsetHeight);
+      const p = Math.min(1, Math.max(0, -rect.top / range)) * chapters.length; // 0..3
+      bars.forEach((b, i) => b.style.setProperty("--fill", Math.min(1, Math.max(0, p - i)).toFixed(3)));
+      const id = chapters[Math.min(chapters.length - 1, Math.floor(p))].id;
+      setActive((a) => (a === id ? a : id));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onMq = () => { setStacked(mq.matches); onScroll(); };
+    onMq();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    mq.addEventListener("change", onMq);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); mq.removeEventListener("change", onMq); cancelAnimationFrame(raf); };
+  }, []);
+
+  // a tab (or a photo) scrolls to the start of its chapter
+  const goTo = (id: ChapterId) => {
+    const r = root.current, pn = pin.current;
+    if (!r || !pn || stacked) { setActive(id); return; }
+    const i = chapters.findIndex((c) => c.id === id);
+    const range = r.offsetHeight - pn.offsetHeight;
+    const top = r.getBoundingClientRect().top + scrollY + range * ((i + 0.04) / chapters.length);
+    scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   // tabs: arrow keys move between chapters
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -129,13 +166,14 @@ export default function WhoWeAre() {
     const n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!n) return;
     e.preventDefault();
-    const next = chapters[(i + n + chapters.length) % chapters.length];
-    setActive(next.id);
-    document.getElementById(`who-tab-${next.id}`)?.focus();
+    const to = chapters[(i + n + chapters.length) % chapters.length];
+    goTo(to.id);
+    document.getElementById(`who-tab-${to.id}`)?.focus({ preventScroll: true });
   };
 
   return (
-    <div className="who">
+    <div className={`who${stacked ? " who--stacked" : ""}`} ref={root}>
+      <div className="who__pin" ref={pin}>
       <div className="who__field" ref={field} data-focus={active}>
         <div className="who__plane" ref={plane}>
           {photos.map((p, i) => {
@@ -143,7 +181,7 @@ export default function WhoWeAre() {
             return (
               <figure key={p.src} className="who__ph" data-ch={p.ch.join(" ")}
                 style={{ "--x": p.x, "--y": p.y, "--w": p.size, "--d": p.d, "--i": i, "--mx": m.mx, "--my": m.my, "--mw": m.mw, aspectRatio: `${p.w} / ${p.h}` } as React.CSSProperties}
-                onClick={() => { if (!dragged.current) setActive(p.ch[0]); }}>
+                onClick={() => { if (!dragged.current) goTo(p.ch[0]); }}>
                 <Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 180px, 280px" draggable={false} />
                 <figcaption>{p.cap}</figcaption>
               </figure>
@@ -156,17 +194,18 @@ export default function WhoWeAre() {
         <div className="who__tabs" role="tablist" aria-label="Who we are" onKeyDown={onKey}>
           {chapters.map((c, i) => (
             <button key={c.id} id={`who-tab-${c.id}`} type="button" role="tab" aria-selected={active === c.id} aria-controls={`who-panel-${c.id}`}
-              tabIndex={active === c.id ? 0 : -1} className="who__tab" onClick={() => setActive(c.id)}>
+              tabIndex={active === c.id ? 0 : -1} className="who__tab" onClick={() => goTo(c.id)}>
               <span>0{i + 1}</span>{c.label}
-              {/* the active chapter's timer: when it fills, the next chapter opens (paused on hover; off under reduced motion) */}
-              <i className="who__bar" aria-hidden="true">{active === c.id && <i key={c.id} onAnimationEnd={next} />}</i>
+              {/* fills with your scroll progress through this chapter */}
+              <i className="who__bar" aria-hidden="true"><i /></i>
             </button>
           ))}
         </div>
         <div className="who__panels">
           {chapters.map((c) => (
             <div key={c.id} id={`who-panel-${c.id}`} role="tabpanel" aria-labelledby={`who-tab-${c.id}`} className="who__panel"
-              data-on={active === c.id || undefined} inert={active !== c.id} aria-hidden={active !== c.id}>
+              data-on={active === c.id || undefined} inert={!stacked && active !== c.id} aria-hidden={!stacked && active !== c.id}>
+              <p className="who__kicker" aria-hidden="true"><span>0{chapters.indexOf(c) + 1}</span>{c.label}</p>
               <h3 className="who__title">{c.title}</h3>
               {c.mv ? (
                 <dl className="who__mv">{c.mv.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -188,6 +227,7 @@ export default function WhoWeAre() {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );
