@@ -7,6 +7,7 @@ import WhyCards from "@/components/sections/WhyCards";
 import WhoWeAre from "@/components/sections/WhoWeAre";
 import Company from "@/components/sections/Company";
 import Impact from "@/components/sections/Impact";
+import TrustedBy from "@/components/sections/TrustedBy";
 import ProgramsCatalog from "@/components/sections/ProgramsCatalog";
 import WorkshopCarousel from "@/components/events/WorkshopCarousel";
 import PastEvents from "@/components/events/PastEvents";
@@ -31,6 +32,13 @@ export default function HomePage() {
 
       <Company />
       <Impact />
+
+      <section className="section" id="trusted-by">
+        <div className="container">
+          <Head pill="Trusted by" title={<>Trusted by institutions <span className="grad">and industry.</span></>} lead="Colleges, universities and companies that learn and build AI with us." />
+          <div data-reveal=""><TrustedBy /></div>
+        </div>
+      </section>
 
       <section className="section section--dark" id="programs">
         <div className="container">

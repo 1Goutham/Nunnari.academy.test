@@ -1972,3 +1972,34 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
 .who__field[data-focus="learners"] .who__plane { left: 48%; top: 45%; }
 .who--stacked .who__field .who__plane { left: 50%; top: 50%; transition: none; }
 @media (prefers-reduced-motion: reduce) { .who__plane { transition: none; } }
+
+/* ==========================================================================
+   Trusted by (home): a segmented switch, then an even wall of logo tiles
+   ========================================================================== */
+.trust { display: grid; gap: 28px; }
+.trust__tabs { justify-self: start; display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-2); }
+.trust__tab { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 999px; font-size: .92rem; font-weight: 600; color: var(--muted); transition: background .3s ease, color .3s ease; }
+.trust__tab span { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--soft); color: var(--brand); font-size: .72rem; font-variant-numeric: tabular-nums; transition: background .3s, color .3s; }
+.trust__tab:hover { color: var(--ink); }
+.trust__tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+.trust__tab[aria-selected="true"] span { background: rgb(255 255 255 / 16%); color: #fff; }
+.trust__tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.trust__panel { display: grid; gap: 18px; }
+.trust__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trust__grid--wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.trust__tile { display: grid; place-items: center; height: 128px; padding: 18px 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line);
+  transition: border-color .3s ease, box-shadow .3s ease, translate .3s cubic-bezier(.2,.8,.2,1);
+  animation: trust-in .55s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 45ms) both; }
+.trust__tile:hover { translate: 0 -3px; border-color: var(--mist); box-shadow: 0 18px 36px -24px rgb(26 20 80 / 35%); }
+.trust__tile img { width: auto; height: auto; max-width: 100%; max-height: 84px; object-fit: contain; }
+.trust__grid--wide .trust__tile img { max-height: 60px; }
+.trust__note { font-size: .95rem; color: var(--muted); }
+.trust__note strong { font: 600 1.15rem/1 var(--font-display); color: var(--ink); letter-spacing: -0.02em; }
+@keyframes trust-in { from { opacity: 0; translate: 0 10px; } }
+@media (max-width: 960px) { .trust__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .trust__grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .trust__tabs { justify-self: stretch; } .trust__tab { flex: 1; justify-content: center; padding: 10px 12px; }
+  .trust__grid, .trust__grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .trust__tile { height: 96px; padding: 14px; } .trust__tile img { max-height: 62px; } .trust__grid--wide .trust__tile img { max-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .trust__tile { animation: none; } }
