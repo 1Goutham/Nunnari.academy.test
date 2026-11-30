@@ -15,9 +15,16 @@ const companies: Logo[] = [
 ].map(([f, name]) => ({ src: `/assets/clients/${f}.webp`, name }));
 
 // technology partners; a mark-only logo carries its name beside it (label)
+// (each is a platform the programs teach with; see the tools lists in lib/programs.ts)
 const tech: Logo[] = [
   { src: "/assets/tech/aws.svg", name: "Amazon Web Services" },
   { src: "/assets/tech/anthropic.svg", name: "Anthropic", label: "Anthropic" },
+  { src: "/assets/tech/google.svg", name: "Google", label: "Google" },
+  { src: "/assets/tech/huggingface.svg", name: "Hugging Face", label: "Hugging Face" },
+  { src: "/assets/tech/langchain.svg", name: "LangChain", label: "LangChain" },
+  { src: "/assets/tech/mistralai.svg", name: "Mistral AI", label: "Mistral AI" },
+  { src: "/assets/tech/docker.svg", name: "Docker", label: "Docker" },
+  { src: "/assets/tech/github.svg", name: "GitHub", label: "GitHub" },
 ];
 
 const groups = [
