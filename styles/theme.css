@@ -2088,3 +2088,6 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
 @media (max-width: 560px) { .trust__strip .trust__tile, .trust__strip--wide .trust__tile { width: 160px; height: 92px; padding: 14px 18px; } .trust__tile img { max-height: 54px; } .trust__tab { font-size: .9rem; } }
 .trust__tile--mark b { white-space: nowrap; }
 .trust__tile--mark { grid-template-columns: auto auto; justify-content: center; column-gap: 12px; }
+/* program tabs: the text keeps clear of the corner number, so a long name wraps instead of running under it */
+.tab > span:nth-child(2) { min-width: 0; padding-right: 28px; }
+.tab b { line-height: 1.3; } .tab small { line-height: 1.45; margin-top: 3px; }
