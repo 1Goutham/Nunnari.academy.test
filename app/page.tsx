@@ -35,8 +35,7 @@ export default function HomePage() {
 
       <section className="section" id="trusted-by">
         <div className="container">
-          <Head pill="Trusted by" title={<>Trusted by institutions <span className="grad">and industry.</span></>} lead="Colleges, universities and companies that learn and build AI with us." />
-          <div data-reveal=""><TrustedBy /></div>
+          <TrustedBy />
         </div>
       </section>
 
