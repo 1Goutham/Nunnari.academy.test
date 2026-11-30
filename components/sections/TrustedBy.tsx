@@ -35,7 +35,7 @@ export default function TrustedBy() {
         {groups.map((g) => (
           <button key={g.id} id={`trust-tab-${g.id}`} type="button" role="tab" aria-selected={on === g.id} aria-controls={`trust-panel-${g.id}`}
             tabIndex={on === g.id ? 0 : -1} className="trust__tab" onClick={() => setOn(g.id)}>
-            {g.label}<span>{g.logos.length}</span>
+            {g.label}
           </button>
         ))}
       </div>

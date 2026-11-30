@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { site } from "@/lib/site";
+import FooterLight from "@/components/FooterLight";
 
 const cols = [
   { title: "Programs", links: [["/programs/genai-essentials", "GenAI Essentials"], ["/programs/ai-engineering", "AI Engineering"], ["/programs/advanced-genai-leadership", "Advanced GenAI & Leadership"], ["/programs", "All programs"]] },
@@ -24,7 +25,7 @@ export default function Footer() {
             <Image src="/assets/brand/academy-horizontal-white.png" alt="Nunnari Academy" width={617} height={216} />
             <p>Practical AI learning in English and Tamil, and a pioneering AI community that builds together.</p>
           </div>
-          <button className="ft__up" type="button" data-to-top="" aria-label="Back to top"><Icon name="arrow-up" /></button>
+          <button className="ft__up" type="button" data-to-top="">Back to top <Icon name="arrow-up" /></button>
         </div>
 
         <div className="ft__mid">
@@ -55,7 +56,9 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* the name across the foot; a soft spotlight follows the pointer over it (FooterLight) */}
       <p className="ft__mark" aria-hidden="true">Nunnari</p>
+      <FooterLight />
     </footer>
   );
 }

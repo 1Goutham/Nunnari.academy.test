@@ -2047,3 +2047,17 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
   .ft__bottom p { margin-right: 0; }
 }
 .ft__mark { font-size: 25.5vw; letter-spacing: -0.07em; }
+
+/* footer, refined: tighter rhythm, labelled back-to-top, drawn underlines, a spotlit wordmark */
+.ft { padding-top: clamp(56px, 6vw, 80px); }
+.ft__top { align-items: center; padding-bottom: clamp(30px, 4vw, 44px); }
+.ft__mid { padding-block: clamp(30px, 4vw, 44px); }
+.ft__up { width: auto; height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px 0 18px; border-radius: 999px; font-size: .86rem; font-weight: 500; }
+.ft__up .i { width: 16px; height: 16px; transition: translate .25s ease; }
+.ft__up:hover .i { translate: 0 -2px; }
+.ft__col a, .ft__legal a, .ft__contact a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: color .2s, background-size .35s cubic-bezier(.2,.8,.2,1); }
+.ft__col a:hover, .ft__legal a:hover, .ft__contact a:hover { background-size: 100% 1px; }
+.ft__mark { --mx: 50%; --my: 30%;
+  background: radial-gradient(28% 70% at var(--mx) var(--my), rgb(207 199 244 / 55%), transparent 70%), linear-gradient(180deg, rgb(207 199 244 / 20%), rgb(207 199 244 / 0%) 92%);
+  -webkit-background-clip: text; background-clip: text; }
+@media (max-width: 560px) { .ft__top { align-items: flex-start; flex-direction: column; } }
