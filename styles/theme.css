@@ -2060,3 +2060,11 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
   font-size: 22vw; line-height: 1; letter-spacing: -0.035em; padding-top: .04em;
   background: linear-gradient(180deg, rgb(207 199 244 / 24%) 10%, rgb(207 199 244 / 0%) 82%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ft__mark { margin-top: 0; line-height: .9; }
+/* Trusted by, scrolling: fixed-size tiles in a continuous strip, soft fade at both edges */
+.trust__strip { --gap: 14px; padding-block: 6px; }
+.trust__strip .marquee__track { justify-content: flex-start; min-width: auto; padding-right: var(--gap); }
+.trust__strip .trust__tile { flex: none; width: 210px; height: 128px; animation: none; }
+.trust__strip--wide .trust__tile { width: 230px; }
+.trust__strip .trust__tile:hover { translate: 0 -3px; }
+@media (max-width: 560px) { .trust__strip .trust__tile { width: 150px; height: 96px; } .trust__strip--wide .trust__tile { width: 170px; } }
+@media (prefers-reduced-motion: reduce) { .trust__strip .marquee__track { animation: none; } .trust__strip { overflow-x: auto; } }

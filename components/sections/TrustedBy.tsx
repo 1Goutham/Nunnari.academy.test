@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
 import { partners } from "@/lib/partners";
+import Marquee from "@/components/ui/Marquee";
 
 type Logo = { src: string; name: string };
 
@@ -18,7 +19,7 @@ const groups = [
 ] as const;
 type GroupId = (typeof groups)[number]["id"];
 
-/** Trusted by: one logo wall, two tabs (institutions, companies). Arrow keys switch tabs. */
+/** Trusted by: two tabs (institutions, companies), each a slow scrolling strip of logos. Arrow keys switch tabs. */
 export default function TrustedBy() {
   const [on, setOn] = useState<GroupId>("institutions");
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -41,13 +42,14 @@ export default function TrustedBy() {
       </div>
       {groups.map((g) => (
         <div key={g.id} id={`trust-panel-${g.id}`} role="tabpanel" aria-labelledby={`trust-tab-${g.id}`} hidden={on !== g.id} className="trust__panel">
-          <ul className={`trust__grid${g.wide ? " trust__grid--wide" : ""}`}>
-            {g.logos.map((l, i) => (
-              <li key={l.name} className="trust__tile" style={{ "--i": i } as React.CSSProperties}>
+          {/* a slow continuous strip (pauses on hover; still under reduced motion) */}
+          <Marquee duration={g.wide ? 40 : 34} className={`trust__strip${g.wide ? " trust__strip--wide" : ""}`}>
+            {g.logos.map((l) => (
+              <span key={l.name} className="trust__tile">
                 <Image src={l.src} alt={l.name} width={g.wide ? 600 : 360} height={g.wide ? 200 : 360} sizes={g.wide ? "180px" : "120px"} />
-              </li>
+              </span>
             ))}
-          </ul>
+          </Marquee>
           <p className="trust__note"><strong>{g.count}</strong> {g.note} work with us.</p>
         </div>
       ))}
