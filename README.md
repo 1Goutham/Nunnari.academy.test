@@ -38,7 +38,7 @@ components/
   ui/Blocks.tsx          the shared page parts: PageHero, Head (section heading), Card, Cta
   ui/Art.tsx             illustration panel: line art (lib/art.ts) or a scene (ui/Vignette.tsx; names in lib/scenes.ts)
   templates/             ProgramPage, PartnerPage, LegalPage: pages of the same kind share one template
-  sections/              home sections (Hero, WhyCards, WhoWeAre, Company, Impact, ProgramsCatalog …)
+  sections/              home sections (Hero, WhyCards, WhoWeAre, Company, Impact, ProgramCards, CollegesCompanies …)
   events/                workshop card, carousel, list, spotlight, YouTube, add-to-calendar
   Header, Footer, Enquiry (contact form), Effects (scroll reveals, counters, workshop state)
 lib/                     all content: site & nav, programs, partners, legal, testimonials, workshop loader
@@ -48,7 +48,10 @@ public/assets/           brand logos, partner college logos, illustrations
 
 ## Common edits
 
-- **Programme content:** `lib/programs.ts`. All three programme pages and the home catalogue read from it.
+- **Programme content:** `lib/programs.ts`. The programme cards, menus and the GenAI Essentials and Advanced pages read from it.
+- **AI Engineering page:** its copy (batch date, seats, fee, early bird, curriculum, placement guarantee) is in `lib/aiEngineering.ts`. The early-bird line hides itself after `batch.earlyBirdEnds`.
+- **FDE campus program (colleges only):** `lib/fdeCampus.ts`, shown at `/partner/fde-campus-program` and linked only from the home page's "For colleges and companies" band.
+- **Policies:** `lib/legal.ts` (paragraphs, bullet lists and tables).
 - **Partner pages (offers, logos, stats, quotes):** `lib/partners.ts`.
 - **Contact details, socials, navigation:** `lib/site.ts`.
 - **Colours:** the tokens at the top of `styles/theme.css`.

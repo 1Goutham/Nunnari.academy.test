@@ -3,6 +3,8 @@ import { programList, programPath } from "@/lib/programs";
 import { partners } from "@/lib/partners";
 import { getWorkshops } from "@/lib/workshops";
 import { fmtDate } from "@/lib/format";
+import { batch } from "@/lib/aiEngineering";
+import * as fde from "@/lib/fdeCampus";
 
 /*
  * /llms.txt: a plain-text brief of the academy for AI assistants and answer engines
@@ -23,8 +25,9 @@ export function GET() {
 > ${site.name} (நுண்ணறி Academy) is a school of AI offering practical, hands-on AI programs in English and Tamil, from first steps for school and college students to Generative AI, Agentic AI and AI leadership. It is backed by Nunnari Labs (Coimbatore, India) and DeepWeaver (Sydney, Australia).
 
 Key facts:
-- Three programs: GenAI Essentials (4 weeks), AI Engineering (4 weeks) and Advanced GenAI & Leadership (8 weeks).
-- Taught in English and Tamil; online, and online or offline for AI Engineering and Advanced GenAI & Leadership.
+- Three programs for individuals: AI Engineering (12 weeks, the flagship), GenAI Essentials (4 weeks) and Advanced GenAI & Leadership (8 weeks).
+- Taught in Tamil and English. AI Engineering is live online; GenAI Essentials is recorded and self-paced; Advanced GenAI & Leadership runs online or offline.
+- AI Engineering: next batch starts ${batch.starts}, ${batch.seats} seats, fee ${batch.fee}, with a placement guarantee (conditions on the program page and in the refund policy).
 - Every learner gets one year of access to the learning platform (LMS) and a completion certificate.
 - 10,000+ learners trained, 85+ universities and colleges, 25+ corporate and government organisations.
 - Community: 10,000+ members with AI Tamil Nadu and ML.Cbe; a free community session every Saturday.
@@ -38,6 +41,7 @@ ${programs}
 
 - [Institutional collaboration](${u("/partner/institutions")}): ${partners.institutions.lead}
 - [Corporate AI training](${u("/partner/corporates")}): ${partners.corporates.lead}
+- [${fde.name}](${u(fde.path)}): for colleges; 6 months on campus for selected final-year students.
 
 ## Workshops
 
