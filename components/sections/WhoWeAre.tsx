@@ -4,10 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Icon from "@/components/Icon";
-import Marquee from "@/components/ui/Marquee";
 
 type ChapterId = "mission" | "community" | "learners";
-type Chapter = { id: ChapterId; label: string; title: ReactNode; text: string; mv?: [string, string][]; stats?: [number, string][]; navy?: boolean; logos?: boolean; link: { href: string; label: string } };
+type Chapter = { id: ChapterId; label: string; title: ReactNode; text: string; mv?: [string, string][]; stats?: [number, string][]; navy?: boolean; link: { href: string; label: string } };
 
 const chapters: Chapter[] = [
   {
@@ -32,16 +31,10 @@ const chapters: Chapter[] = [
     title: <>Real people.<br /><span className="grad">Real progress.</span></>,
     text: "Our learners build projects, get placed, start ventures and work at leading companies.",
     stats: [[500, "Students trained"], [200, "Projects built"], [50, "Placements & internships"]],
-    navy: true, logos: true,
+    navy: true,
     link: { href: "/partner/institutions", label: "Partner with us" },
   },
 ];
-
-// the companies we work with (Nunnari Labs client strip), white artwork for the dark card
-const partnerLogos = [
-  ["landcom", "Landcom"], ["arb", "ARB Corporation"], ["martin-group", "Martin Group"], ["forge", "Forge Innovation & Ventures"], ["scaler", "Scaler"],
-  ["icliniq", "iCliniq"], ["saasant", "Saasant"], ["2bfound", "2B Found"], ["tristha", "Tristha Global"], ["hearsight", "HearSight"],
-].map(([f, name]) => ({ src: `/assets/clients/white/${f}.webp`, name }));
 
 /*
  * The collage: our own photos, scattered on a plane larger than the frame.
@@ -214,13 +207,6 @@ export default function WhoWeAre() {
               {c.stats && (
                 <div className="who__stats">
                   {c.stats.map(([n, l]) => <div key={l}><strong data-count={n} data-suffix="+">{n.toLocaleString("en-IN")}+</strong><span>{l}</span></div>)}
-                </div>
-              )}
-              {c.logos && (
-                <div className="who__logos" aria-label="Companies we work with">
-                  <Marquee duration={30}>
-                    {partnerLogos.map((l) => <span key={l.name} className="who__logo"><Image src={l.src} alt={l.name} width={600} height={200} sizes="96px" /></span>)}
-                  </Marquee>
                 </div>
               )}
               <Link className="btn btn--ghost who__link" href={c.link.href}>{c.link.label} <Icon name="arrow" className="i--arrow" /></Link>
