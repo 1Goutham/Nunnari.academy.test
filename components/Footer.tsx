@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { site } from "@/lib/site";
-import FooterLight from "@/components/FooterLight";
 
 const cols = [
   { title: "Programs", links: [["/programs/genai-essentials", "GenAI Essentials"], ["/programs/ai-engineering", "AI Engineering"], ["/programs/advanced-genai-leadership", "Advanced GenAI & Leadership"], ["/programs", "All programs"]] },
@@ -56,9 +55,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* the name across the foot; a soft spotlight follows the pointer over it (FooterLight) */}
+      {/* the name across the foot, cropped at the baseline by the footer edge */}
       <p className="ft__mark" aria-hidden="true">Nunnari</p>
-      <FooterLight />
     </footer>
   );
 }

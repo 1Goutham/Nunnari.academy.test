@@ -2054,3 +2054,9 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
   background: radial-gradient(28% 70% at var(--mx) var(--my), rgb(207 199 244 / 55%), transparent 70%), linear-gradient(180deg, rgb(207 199 244 / 20%), rgb(207 199 244 / 0%) 92%);
   -webkit-background-clip: text; background-clip: text; }
 @media (max-width: 560px) { .ft__top { align-items: flex-start; flex-direction: column; } }
+/* footer wordmark, final: natural letter spacing; whole letters at the top (the i keeps its dot); only the
+   bottom is cropped, by the footer's edge; one quiet fade, no pointer effect */
+.ft__mark { --mx: initial; --my: initial; height: auto; overflow: visible; margin: clamp(16px, 3vw, 40px) 0 -0.2em;
+  font-size: 22vw; line-height: 1; letter-spacing: -0.035em; padding-top: .04em;
+  background: linear-gradient(180deg, rgb(207 199 244 / 24%) 10%, rgb(207 199 244 / 0%) 82%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ft__mark { margin-top: 0; line-height: .9; }
