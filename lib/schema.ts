@@ -53,7 +53,7 @@ export const faqPage = (items: QA[], path: string) => ({
 });
 
 const level: Record<ProgramKey, string> = { recorded: "Beginner", regular: "Beginner to Intermediate", premium: "Advanced" };
-const mode: Record<ProgramKey, string[]> = { recorded: ["Online"], regular: ["Online", "Onsite"], premium: ["Online", "Onsite"] };
+const mode: Record<ProgramKey, string[]> = { recorded: ["Online"], regular: ["Online"], premium: ["Online", "Onsite"] };
 
 export const course = (key: ProgramKey) => {
   const p = programs[key];
