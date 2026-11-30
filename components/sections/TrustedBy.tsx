@@ -11,7 +11,7 @@ type Logo = { src: string; name: string; label?: string };
 // official colour logos, from each company's own website (dark-background versions have their white lettering
 // darkened for the white tiles); the rest use the single-colour artwork until colour versions are supplied
 const COLOR: Record<string, string> = {
-  landcom: "/assets/clients/color/landcom.webp", arb: "/assets/clients/color/arb.svg", forge: "/assets/clients/color/forge.webp",
+  landcom: "/assets/clients/color/landcom.webp", arb: "/assets/clients/color/arb.svg", forge: "/assets/clients/color/forge-v2.webp",
   scaler: "/assets/clients/color/scaler.svg", icliniq: "/assets/clients/color/icliniq.svg", tristha: "/assets/clients/color/tristha.svg",
 };
 
