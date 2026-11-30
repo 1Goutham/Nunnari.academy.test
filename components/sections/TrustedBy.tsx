@@ -80,7 +80,7 @@ export default function TrustedBy() {
 
   return (
     <div className="trust">
-      <Head title={<>Trusted by institutions <span className="grad">and industry.</span></>} action={tabs} />
+      <Head pill="Trusted by" title={<>Trusted by institutions <span className="grad">and industry.</span></>} lead="Colleges, universities and companies that learn and build AI with us, and the platforms we teach with." action={tabs} />
       {groups.map((g) => {
         const [r1, r2] = rows(g.logos);
         return (
