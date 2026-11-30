@@ -1,4 +1,6 @@
-type Doc = { title: string; description: string; sections: { h?: string; p: string[] }[] };
+/** A section body is a run of blocks: a paragraph (string), a bullet list, or a table. */
+export type Block = string | { ul: string[] } | { table: { head: string[]; rows: string[][] } };
+type Doc = { title: string; description: string; updated?: string; sections: { h?: string; p: Block[] }[] };
 
 const contact = { h: "Contact", p: ["Email: enquiry@nunnari.academy", "Phone: +91 90033 13175"] };
 
@@ -30,15 +32,48 @@ export const legal: Record<"terms" | "privacy" | "refund", Doc> = {
       contact,
     ],
   },
+  /*
+   * Refund Policy: content pack v1 (policies/refund-policy.md), confirmed by Navaneeth on 1 Dec 2026.
+   * A working draft for a training business in India; to be checked by a lawyer.
+   * `updated` is the date this version went on the site.
+   */
   refund: {
     title: "Refund Policy",
-    description: "The Nunnari Academy refund policy: payment options for our AI programs, including one-time and EMI plans, and the terms that apply once you have enrolled.",
+    description: "When you can get a refund from Nunnari Academy and how to ask for one: live programs, the recorded program, and the AI Engineering placement guarantee.",
+    updated: "1 December 2026",
     sections: [
-      { p: ["This Refund Policy defines the terms under which payments made to Nunnari Academy are managed. By enrolling in any program, you agree to the conditions outlined below."] },
-      { h: "Payment Options", p: ["Nunnari Academy offers both one-time payments and EMI-based payment plans, depending on the program structure."] },
-      { h: "No Refund Policy", p: ["Once enrollment is completed and access to course materials or sessions is granted, no refunds shall be issued under any circumstances.", "This policy applies to all payment modes, including EMI-based payments, regardless of attendance, participation, or completion status."] },
-      { h: "Exceptional Requests", p: ["Any exceptions to this policy are entirely at the discretion of Nunnari Academy’s management and shall not be considered a precedent."] },
-      contact,
+      { p: ["We want you to join a program that is right for you. This policy explains when you can get a refund and how to ask for one."] },
+      {
+        h: "1. AI Engineering and Advanced GenAI & Leadership (live programs)",
+        p: [
+          { table: { head: ["When you ask", "Refund"], rows: [
+            ["More than 7 days before the batch starts", "Full fee paid, minus a Rs 2,000 processing fee"],
+            ["Within 7 days before the start, or before the end of week 1", "50% of the fee paid"],
+            ["After week 1", "No refund, except under the placement guarantee below"],
+          ] } },
+          "You can also move to the next batch once, instead of taking a refund, if you tell us at least 7 days before your batch starts.",
+        ],
+      },
+      { h: "2. GenAI Essentials (recorded program)", p: ["You can ask for a full refund within 7 days of purchase if you have watched less than 20% of the lessons. After that, no refund is available."] },
+      {
+        h: "3. Placement guarantee (AI Engineering only)",
+        p: [
+          "If you are not placed within 6 months of finishing AI Engineering, you can claim a refund of 35% of the program fee you paid, as long as you met all of these conditions:",
+          { ul: [
+            "at least 85% attendance in live classes",
+            "all 11 projects submitted, including the capstone",
+            "an overall assessment score of at least 70%",
+            "you took part in the mock interviews and hiring days we arranged",
+            "you applied to the roles we referred you to and attended the interviews",
+          ] },
+          "“Placed” means you received an offer for an AI or ML role at Rs 4 LPA or above. If you decline an offer that meets this standard, the guarantee ends.",
+          "To claim, email enquiry@nunnari.academy within 30 days after the 6-month period ends, with the subject “Placement guarantee claim”. We check your records and reply within 15 working days.",
+        ],
+      },
+      { h: "4. When we cancel", p: ["If we cancel or postpone a batch and you do not want to join the new dates, we refund the full fee you paid."] },
+      { h: "5. Not refundable", p: [{ ul: ["Free webinars and workshops (no fee)", "Removal from a program for breaking our Terms & Conditions", "Fees for a program you completed"] }] },
+      { h: "6. How to ask for a refund", p: ["Email enquiry@nunnari.academy with the subject “Refund request”, your full name, program, batch, payment reference and the reason. We confirm receipt within 2 working days. Approved refunds are paid to the original UPI or bank account within 7 to 10 working days."] },
+      { h: "7. Questions", p: ["enquiry@nunnari.academy · +91 90033 13175"] },
     ],
   },
 };
