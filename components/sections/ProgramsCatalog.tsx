@@ -32,7 +32,6 @@ export default function ProgramsCatalog() {
             aria-selected={active === p.key} tabIndex={active === p.key ? 0 : -1} type="button" onClick={() => setActive(p.key)} onKeyDown={(e) => onKey(e, i)}>
             <span className="ico"><Icon name={icons[p.key]} /></span>
             <span><b>{p.name}</b><small>{p.short}</small></span>
-            <span className="num">{p.num}</span>
           </button>
         ))}
       </div>
