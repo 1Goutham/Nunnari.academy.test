@@ -1,10 +1,13 @@
 import { PageHero } from "@/components/ui/Blocks";
 import { legal, type Block } from "@/lib/legal";
 
+/** Inline text: **double asterisks** become bold. */
+const rich = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 /** One block of a policy section: a paragraph, a bullet list or a table. */
 function Body({ b }: { b: Block }) {
-  if (typeof b === "string") return <p>{b}</p>;
-  if ("ul" in b) return <ul>{b.ul.map((t) => <li key={t}>{t}</li>)}</ul>;
+  if (typeof b === "string") return <p>{rich(b)}</p>;
+  if ("ul" in b) return <ul>{b.ul.map((t) => <li key={t}>{rich(t)}</li>)}</ul>;
   return (
     <div className="prose__table">
       <table>
