@@ -8,11 +8,18 @@ import { Head } from "@/components/ui/Blocks";
 
 type Logo = { src: string; name: string; label?: string };
 
-// the companies we work with (the Nunnari Labs client strip, in their own colours)
+// official colour logos, from each company's own website (dark-background versions have their white lettering
+// darkened for the white tiles); the rest use the single-colour artwork until colour versions are supplied
+const COLOR: Record<string, string> = {
+  landcom: "/assets/clients/color/landcom.webp", arb: "/assets/clients/color/arb.svg", forge: "/assets/clients/color/forge.webp",
+  scaler: "/assets/clients/color/scaler.svg", icliniq: "/assets/clients/color/icliniq.svg", tristha: "/assets/clients/color/tristha.svg",
+};
+
+// the companies we work with (the Nunnari Labs client strip)
 const companies: Logo[] = [
   ["landcom", "Landcom"], ["arb", "ARB Corporation"], ["martin-group", "Martin Group"], ["forge", "Forge Innovation & Ventures"], ["scaler", "Scaler"],
   ["icliniq", "iCliniq"], ["saasant", "Saasant"], ["2bfound", "2B Found"], ["tristha", "Tristha Global"], ["hearsight", "HearSight"],
-].map(([f, name]) => ({ src: `/assets/clients/${f}.webp`, name }));
+].map(([f, name]) => ({ src: COLOR[f] ?? `/assets/clients/${f}.webp`, name }));
 
 // technology partners; a mark-only logo carries its name beside it (label)
 // (each is a platform the programs teach with; see the tools lists in lib/programs.ts)
