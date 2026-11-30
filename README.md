@@ -74,6 +74,10 @@ public/assets/           brand logos, partner college logos, illustrations
 - **Crawl files**: `app/sitemap.ts`, `app/robots.ts` and `/llms.txt` (`app/llms.txt/route.ts`, a plain-text brief for AI assistants) are generated from the same data.
 - **After launch**: verify the domain in Google Search Console and Bing Webmaster Tools and submit `https://nunnari.academy/sitemap.xml`.
 
+## Analytics
+
+Google Analytics 4, measurement ID in `lib/site.ts` (`gaId`; empty turns it off). The tag (`components/Analytics.tsx`) loads only on nunnari.academy, never locally or on deploy previews. A successful enquiry sends a `generate_lead` event with the form's topic and the page; mark it as a key event in GA to count conversions.
+
 ## Security
 
 - **Headers**: `next.config.ts` sends a Content-Security-Policy, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` with every page. The policy lists every outside origin the site loads (today only the YouTube player). When you add a third-party script such as analytics, add its origin there or the browser will block it.

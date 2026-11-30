@@ -28,18 +28,19 @@ const legacy: Record<string, string> = {
 
 /*
  * Security headers, sent with every response.
- * The CSP allows only what the site loads: its own files, the YouTube player and its thumbnails.
+ * The CSP allows only what the site loads: its own files, the YouTube player and its thumbnails,
+ * and Google Analytics (components/Analytics.tsx).
  * Scripts and styles keep 'unsafe-inline' because the pages are static (no per-request nonce) and Next.js
  * inlines its page data. When a third-party script is added (analytics, a chat widget), list its origin here.
  */
 const isDev = process.env.NODE_ENV === "development";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://i.ytimg.com",
+  "img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? " ws: wss:" : ""}`,
   "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",

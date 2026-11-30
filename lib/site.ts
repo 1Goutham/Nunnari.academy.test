@@ -7,6 +7,8 @@ export const site = {
   description:
     "Practical, hands-on AI programs for curious minds – in Tamil and English. Build real skills, create real projects, and be a part of the AI pioneer community.",
   email: "enquiry@nunnari.academy",
+  // Google Analytics 4 measurement ID (components/Analytics.tsx). Empty string turns analytics off.
+  gaId: "G-7RY8Q7B4ND",
   phone: { label: "+91 90033 13175", href: "tel:+919003313175" },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/nunnari-academy/", icon: "linkedin" },

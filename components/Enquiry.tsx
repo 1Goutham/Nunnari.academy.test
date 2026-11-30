@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Icon from "@/components/Icon";
 import { site } from "@/lib/site";
 import { validate, type Errors } from "@/lib/validate";
+import { track } from "@/lib/track";
 
 type Ctx = { open: (topic?: string) => void };
 const EnquiryContext = createContext<Ctx>({ open: () => {} });
@@ -95,6 +96,8 @@ export default function EnquiryProvider({ children }: { children: ReactNode }) {
         throw new Error("failed");
       }
       setStatus("done");
+      // a successful enquiry is the site's conversion (GA4 recommended event)
+      track("generate_lead", { topic, page: pathname });
       // show the confirmation, then return the form to its original state
       resetT.current = setTimeout(() => { close(); }, 4000);
     } catch {

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import IconSprite from "@/components/IconSprite";
 import EnquiryProvider from "@/components/Enquiry";
 import Effects from "@/components/Effects";
+import Analytics from "@/components/Analytics";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { organization, website } from "@/lib/schema";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </EnquiryProvider>
         <Effects />
+        <Analytics />
       </body>
     </html>
   );
