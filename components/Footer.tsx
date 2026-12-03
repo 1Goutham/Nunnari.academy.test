@@ -7,9 +7,9 @@ const cols = [
   { title: "Programs", links: [["/programs/genai-essentials", "GenAI Essentials"], ["/programs/ai-engineering", "AI Engineering"], ["/programs/advanced-genai-leadership", "Advanced GenAI & Leadership"], ["/programs", "All programs"]] },
   { title: "Partner with us", links: [["/partner/institutions", "Institutions"], ["/partner/corporates", "Corporates"]] },
   { title: "Explore", links: [["/explore#workshops", "Workshops"], ["/explore#testimonials", "Testimonials"], ["/explore#community", "Community"]] },
-  { title: "Company", links: [["/#who-we-are", "About Nunnari"], ["/#company", "Nunnari Labs & DeepWeaver"], ["/help", "Help & contact"]] },
+  { title: "Company", links: [["/#who-we-are", "About Nunnari"], ["/#company", "Nunnari Labs & DeepWeaver"], ["/help", "Help & Contact"]] },
 ];
-const legal = [["/terms", "Terms"], ["/privacy", "Privacy"], ["/refund", "Refund policy"]];
+const legal = [["/terms", "Terms & Conditions"], ["/privacy", "Privacy Policy"], ["/refund", "Refund Policy"]];
 
 /**
  * Footer: brand and back-to-top; contact beside four link columns; a slim legal and social row;

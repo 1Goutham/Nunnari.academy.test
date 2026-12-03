@@ -8,7 +8,8 @@ import WhoWeAre from "@/components/sections/WhoWeAre";
 import Company from "@/components/sections/Company";
 import Impact from "@/components/sections/Impact";
 import TrustedBy from "@/components/sections/TrustedBy";
-import ProgramsCatalog from "@/components/sections/ProgramsCatalog";
+import ProgramCards from "@/components/sections/ProgramCards";
+import CollegesCompanies from "@/components/sections/CollegesCompanies";
 import WorkshopCarousel from "@/components/events/WorkshopCarousel";
 import PastEvents from "@/components/events/PastEvents";
 import { Cta, Head } from "@/components/ui/Blocks";
@@ -42,7 +43,14 @@ export default function HomePage() {
       <section className="section section--dark" id="programs">
         <div className="container">
           <Head pill="Our programs" title={<>From first steps <span className="grad">to leading AI.</span></>} action={<Link className="link" href="/programs">All programs <Icon name="arrow-ur" /></Link>} />
-          <div data-reveal=""><ProgramsCatalog /></div>
+          <ProgramCards />
+        </div>
+      </section>
+
+      <section className="section" id="colleges-and-companies">
+        <div className="container">
+          <Head pill="Partner with us" title={<>For colleges <span className="grad">and companies.</span></>} lead="Programs we run with institutions and teams, built with you." />
+          <CollegesCompanies />
         </div>
       </section>
 

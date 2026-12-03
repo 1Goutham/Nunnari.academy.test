@@ -4,8 +4,8 @@ export const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 export const PHONE_IN_RE = /^(?:\+?91|0)?[6-9]\d{9}$/;
 export const PHONE_INTL_RE = /^\+[1-9]\d{7,14}$/;
 
-export type Enquiry = { name: string; email: string; phone: string; message?: string; topic?: string; page?: string };
-export type Errors = Partial<Record<"name" | "email" | "phone" | "message", string>>;
+export type Enquiry = { name: string; email: string; phone: string; message?: string; topic?: string; page?: string; consent?: boolean };
+export type Errors = Partial<Record<"name" | "email" | "phone" | "message" | "consent", string>>;
 
 export const normalisePhone = (p: string) => p.replace(/[\s()-]/g, "");
 
@@ -21,5 +21,7 @@ export function validate(e: Partial<Enquiry>): Errors {
   if (!phone) errors.phone = "Please enter your phone number.";
   else if (!PHONE_IN_RE.test(phone) && !PHONE_INTL_RE.test(phone)) errors.phone = "Please enter a valid phone number (e.g. 90033 13175 or +61 4xx xxx xxx).";
   if ((e.message || "").length > 1000) errors.message = "Please keep the message under 1000 characters.";
+  // Rocket (the academy's lead platform) records consent on every lead and refuses one without it.
+  if (e.consent !== true) errors.consent = "Please tick the box so we may contact you.";
   return errors;
 }

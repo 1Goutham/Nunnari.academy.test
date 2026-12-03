@@ -38,7 +38,7 @@ components/
   ui/Blocks.tsx          the shared page parts: PageHero, Head (section heading), Card, Cta
   ui/Art.tsx             illustration panel: line art (lib/art.ts) or a scene (ui/Vignette.tsx; names in lib/scenes.ts)
   templates/             ProgramPage, PartnerPage, LegalPage: pages of the same kind share one template
-  sections/              home sections (Hero, WhyCards, WhoWeAre, Company, Impact, ProgramsCatalog …)
+  sections/              home sections (Hero, WhyCards, WhoWeAre, Company, Impact, ProgramCards, CollegesCompanies …)
   events/                workshop card, carousel, list, spotlight, YouTube, add-to-calendar
   Header, Footer, Enquiry (contact form), Effects (scroll reveals, counters, workshop state)
 lib/                     all content: site & nav, programs, partners, legal, testimonials, workshop loader
@@ -48,11 +48,14 @@ public/assets/           brand logos, partner college logos, illustrations
 
 ## Common edits
 
-- **Programme content:** `lib/programs.ts`. All three programme pages and the home catalogue read from it.
+- **Programme content:** `lib/programs.ts`. The programme cards, menus and the GenAI Essentials and Advanced pages read from it.
+- **AI Engineering page:** its copy (batch date, seats, fee, early bird, curriculum, placement guarantee) is in `lib/aiEngineering.ts`. The early-bird line hides itself after `batch.earlyBirdEnds`.
+- **FDE campus program (colleges only):** `lib/fdeCampus.ts`, shown at `/partner/fde-campus-program` and linked only from the home page's "For colleges and companies" band.
+- **Policies:** `lib/legal.ts` (paragraphs, bullet lists and tables).
 - **Partner pages (offers, logos, stats, quotes):** `lib/partners.ts`.
 - **Contact details, socials, navigation:** `lib/site.ts`.
 - **Colours:** the tokens at the top of `styles/theme.css`.
-- **Contact form:** posts to `app/api/enquiry/route.ts`. Set `ENQUIRY_WEBHOOK_URL` in Netlify (Project configuration → Environment variables) to forward submissions to your CRM, Google Sheet, Zapier or Slack.
+- **Contact form:** posts to `app/api/enquiry/route.ts`, which forwards each submission (name, email, phone, message, topic, page, receivedAt, consent) to `ENQUIRY_WEBHOOK_URL`. In production that is Rocket's webhook, `https://rocket.nunnari.academy/api/proxy/api/v1/webhooks/website?token=<secret>` (Rocket feature 017: the enquiry becomes a lead a rep calls). Set it in Netlify as a plain variable on all contexts (the plan refuses scoped or secret variables); without it, submissions only reach the function log. The form has a required consent checkbox because Rocket records consent on every lead.
 - **Brochures:** put the PDFs in `public/brochures/` and set their paths in `lib/programs.ts` (`brochures`).
 
 ## Performance
@@ -70,6 +73,10 @@ public/assets/           brand logos, partner college logos, illustrations
 - **Program URLs** come from `slug` in `lib/programs.ts` (use `programPath()`). If a slug changes, add a permanent redirect in `next.config.ts`.
 - **Crawl files**: `app/sitemap.ts`, `app/robots.ts` and `/llms.txt` (`app/llms.txt/route.ts`, a plain-text brief for AI assistants) are generated from the same data.
 - **After launch**: verify the domain in Google Search Console and Bing Webmaster Tools and submit `https://nunnari.academy/sitemap.xml`.
+
+## Analytics
+
+Google Analytics 4, measurement ID in `lib/site.ts` (`gaId`; empty turns it off). The tag (`components/Analytics.tsx`) loads only on nunnari.academy, never locally or on deploy previews. A successful enquiry sends a `generate_lead` event with the form's topic and the page; mark it as a key event in GA to count conversions.
 
 ## Security
 

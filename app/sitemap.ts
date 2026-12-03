@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...programList.map((p) => page(programPath(p.key), 0.9, "weekly")),
     page("/partner/institutions", 0.8),
     page("/partner/corporates", 0.8),
+    page("/partner/fde-campus-program", 0.7),
     page("/explore", 0.8, "weekly"),
     ...getWorkshops().map((w) => ({ url: `${site.url}/workshops/${w.slug}`, lastModified: new Date(w.end || w.start), changeFrequency: "monthly" as const, priority: 0.6 })),
     page("/help", 0.5),
