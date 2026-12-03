@@ -128,7 +128,7 @@ export const programs: Record<ProgramKey, Program> = {
     slug: "advanced-genai-leadership",
     num: "03",
     name: "Advanced GenAI & Leadership",
-    short: "Experienced professionals & C-Suite",
+    short: "Experienced professionals & C‑Suite",
     title: ["Lead the next wave", "of AI innovation."],
     lead: "Led by senior engineers and experts, for experienced professionals and the C-suite.",
     art: "premium",

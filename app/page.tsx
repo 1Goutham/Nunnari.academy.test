@@ -7,6 +7,7 @@ import WhyCards from "@/components/sections/WhyCards";
 import WhoWeAre from "@/components/sections/WhoWeAre";
 import Company from "@/components/sections/Company";
 import Impact from "@/components/sections/Impact";
+import TrustedBy from "@/components/sections/TrustedBy";
 import ProgramCards from "@/components/sections/ProgramCards";
 import CollegesCompanies from "@/components/sections/CollegesCompanies";
 import WorkshopCarousel from "@/components/events/WorkshopCarousel";
@@ -32,6 +33,12 @@ export default function HomePage() {
 
       <Company />
       <Impact />
+
+      <section className="section" id="trusted-by">
+        <div className="container">
+          <TrustedBy />
+        </div>
+      </section>
 
       <section className="section section--dark" id="programs">
         <div className="container">
