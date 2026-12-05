@@ -1,4 +1,4 @@
-# Nunnari Academy — Website
+# Nunnari Academy — Website 
 
 Next.js (App Router, TypeScript) site for Nunnari Academy — School of AI.
 Light theme in the brand ink-violet tones, one brand violet. Workshop cards use dark line art; every other panel is a small interactive scene of the real thing (a lesson player, a 12-week tracker, partner figures, a calendar) built from the site's own data, and the home hero shows the Nunnari mark as a live network.
