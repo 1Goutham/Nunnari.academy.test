@@ -54,7 +54,7 @@ export default function ProgramsPage() {
 
       <section className="section" id="pricing">
         <div className="container">
-          <Head pill="Pricing" title={<>One fee, <span className="grad">everything included.</span></>} lead="Compare the three programs side by side and pick the one that fits where you are." center />
+          <Head pill="Pricing" title={<>One fee, <span className="grad">everything included.</span></>} lead="Compare the three programs side by side and pick the one that fits where you are." />
           <Pricing />
         </div>
       </section>

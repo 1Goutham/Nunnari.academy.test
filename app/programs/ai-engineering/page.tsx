@@ -162,7 +162,7 @@ export default function AiEngineeringPage() {
 
       <section className="section section--dark" id="pricing">
         <div className="container">
-          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} center />
+          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} />
           <Pricing current="regular" />
         </div>
       </section>

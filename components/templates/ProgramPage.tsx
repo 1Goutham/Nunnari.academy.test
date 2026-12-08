@@ -82,7 +82,7 @@ export default function ProgramPage({ id }: { id: ProgramKey }) {
 
       <section className="section" id="pricing">
         <div className="container">
-          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} center />
+          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} />
           <Pricing current={id} />
         </div>
       </section>
