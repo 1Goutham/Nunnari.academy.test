@@ -5,6 +5,7 @@ import Icon from "@/components/Icon";
 import ProgramFacts from "@/components/ui/ProgramFacts";
 import Art from "@/components/ui/Art";
 import Faq from "@/components/ui/Faq";
+import Pricing from "@/components/sections/Pricing";
 import TrackList from "@/components/sections/TrackList";
 import { Cta, Head, PageHero } from "@/components/ui/Blocks";
 import { programList, programPath } from "@/lib/programs";
@@ -48,6 +49,13 @@ export default function ProgramsPage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="section" id="pricing">
+        <div className="container">
+          <Head pill="Pricing" title={<>One fee, <span className="grad">everything included.</span></>} lead="Compare the three programs side by side and pick the one that fits where you are." center />
+          <Pricing />
         </div>
       </section>
 

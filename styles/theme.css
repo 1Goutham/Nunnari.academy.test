@@ -2228,3 +2228,57 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
   .pcards { grid-template-columns: 1fr; grid-template-rows: none; }
   .pcard--flagship { grid-row: auto; }
 }
+
+/* ==========================================================================
+   Pricing: three tiers; the featured one is lifted inside a brand frame with a
+   badge on top. Ticks for what is included, quiet crosses for what is not.
+   Built on the page tokens, so it sits on light and dark bands alike.
+   ========================================================================== */
+.price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; margin-top: 8px; }
+.price__tier { display: grid; grid-template-rows: auto 1fr; border-radius: 26px; }
+.price__card { display: grid; grid-template-rows: auto auto auto auto auto auto 1fr auto; gap: 14px; align-content: start; height: 100%;
+  padding: clamp(24px, 2.6vw, 32px); border-radius: 22px; background: var(--surface); border: 1px solid var(--rule); }
+.price__tier:not(.price__tier--featured) { padding-top: 46px; }
+.price__tier--featured { padding: 0 5px 5px; background: linear-gradient(160deg, #7B6FD0, #5B4BC4 45%, #2B2070); box-shadow: 0 34px 70px -34px rgb(43 32 112 / 60%); }
+.price__tier--featured .price__card { background: #fff; border-color: transparent; color: #565078; }
+.price__tier--featured .price__card h3, .price__tier--featured .price__amount strong { color: #120E33; }
+.price__badge { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; margin: 0; color: #fff; font-size: .85rem; font-weight: 600; letter-spacing: .01em; }
+.price__badge .i { width: 16px; height: 16px; }
+.price__note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+.price__tier--featured .price__note { color: #5B4BC4; }
+.price__here { padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: .68rem; letter-spacing: .04em; text-transform: none; }
+.price__tier--featured .price__here { background: #ECE8FC; color: #120E33; }
+.price__card h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; }
+.price__amount { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.price__amount strong { font: 600 clamp(2.3rem, 3.4vw, 2.9rem)/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.price__amount span { font-size: .85rem; color: var(--dim); }
+.price__eb { margin: -4px 0 0; font-size: .88rem; color: var(--muted); }
+.price__eb b { color: #2E9B6F; }
+.price__guarantee { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 12px 7px 9px; border-radius: 999px;
+  background: rgb(46 155 111 / 10%); color: #1F7A55; font-size: .82rem; font-weight: 600; }
+.price__guarantee .i { width: 16px; height: 16px; }
+.price__lead { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--muted); min-height: calc(3 * 1.6em); }
+.price__tier--featured .price__lead { color: #565078; }
+.price__card .btn--block { width: 100%; justify-content: center; }
+.price__list { list-style: none; margin: 6px 0 0; padding: 18px 0 0; display: grid; gap: 12px; align-content: start; border-top: 1px solid var(--rule); }
+.price__tier--featured .price__list { border-top-color: rgb(18 14 51 / 10%); }
+.price__list li { display: grid; grid-template-columns: 18px 1fr; gap: 11px; align-items: start; font-size: .9rem; line-height: 1.4; color: var(--text); }
+.price__tier--featured .price__list li { color: #1E1650; }
+.price__list .i { width: 17px; height: 17px; margin-top: 1px; color: #2E9B6F; stroke-width: 2.2; }
+.price__list em { display: block; margin-top: 2px; font-style: normal; font-size: .8rem; color: var(--dim); }
+.price__tier--featured .price__list em { color: #6A6490; }
+.price__list li.is-off { color: var(--dim); }
+.price__list li.is-off .i { color: var(--dim); opacity: .7; stroke-width: 1.8; }
+.price__tier--featured .price__list li.is-off { color: #9D97BE; }
+.price__more { justify-self: start; margin-top: 4px; }
+@media (max-width: 1023px) {
+  .price { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .price__tier:not(.price__tier--featured) { padding-top: 0; }
+  .price__tier--featured { order: -1; }
+  .price__lead { min-height: 0; }
+}
+/* the featured card is always a white card: re-pin the light tokens inside it, whatever band it sits on */
+.price__tier--featured .price__card { --ink: #120E33; --text: #1E1650; --muted: #565078; --dim: #6A6490; --soft: #ECE8FC; --brand: #5B4BC4; --rule: rgb(18 14 51 / 10%); --line-2: rgb(18 14 51 / 16%); color: #565078; }
+.price__tier--featured .btn--primary, .section--dark .price__tier--featured .btn--primary { background: #120E33; color: #fff; }
+.price__tier--featured .btn--primary:hover, .section--dark .price__tier--featured .btn--primary:hover { background: #2B2070; color: #fff; }
+.price__tier--featured .link { color: #120E33; }

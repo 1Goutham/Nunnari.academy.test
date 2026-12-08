@@ -6,6 +6,7 @@ import ToolGrid from "@/components/ui/Tools";
 import { SkillsHub, Stairs, StackRows, ToolsOrbit } from "@/components/ui/Illus";
 import { programs, TITLE_CH, type ProgramKey, programPath } from "@/lib/programs";
 import JsonLd from "@/components/JsonLd";
+import Pricing from "@/components/sections/Pricing";
 import { breadcrumbs, course, faqPage } from "@/lib/schema";
 
 /**
@@ -76,6 +77,13 @@ export default function ProgramPage({ id }: { id: ProgramKey }) {
             ))}
             <div className="journey__track" aria-hidden="true">{p.outcomes.map((o, k) => <i key={o.title} style={{ "--k": k } as React.CSSProperties} />)}</div>
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="pricing">
+        <div className="container">
+          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} center />
+          <Pricing current={id} />
         </div>
       </section>
 

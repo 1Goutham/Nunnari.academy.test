@@ -10,6 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbs, course, faqPage } from "@/lib/schema";
 import { programs, programPath } from "@/lib/programs";
 import * as c from "@/lib/aiEngineering";
+import Pricing from "@/components/sections/Pricing";
 
 export const metadata: Metadata = pageMeta({
   title: "AI Engineering Course: LLMs, APIs & Agents",
@@ -156,6 +157,13 @@ export default function AiEngineeringPage() {
             <ul className="pg-list">{c.guarantee.conditions.map((t) => <li key={t}><Icon name="check" />{t}</li>)}</ul>
             <p>{c.guarantee.placed}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--dark" id="pricing">
+        <div className="container">
+          <Head pill="Pricing" title={<>Compare <span className="grad">all programs.</span></>} center />
+          <Pricing current="regular" />
         </div>
       </section>
 
