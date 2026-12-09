@@ -2300,3 +2300,7 @@ a.company__logo:focus-visible { outline: 2px solid var(--brand); outline-offset:
   .cmp thead th span { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .price__card { transition: none; } .price__card:hover { translate: none; } }
+
+/* Programs menu: an "All programs" link (the desktop trigger itself also opens /programs on click) */
+.menu a.menu__all { justify-content: space-between; margin-top: 4px; padding: 12px; border-top: 1px solid var(--line-2); border-radius: 0 0 10px 10px; font-size: .9rem; font-weight: 500; color: var(--brand); }
+.menu a.menu__all .i { width: 16px; height: 16px; }

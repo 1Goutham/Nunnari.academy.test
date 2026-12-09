@@ -25,6 +25,7 @@ export const nav: NavItem[] = [
   {
     label: "Programs",
     key: "programs",
+    href: "/programs",
     items: [
       { href: "/programs/genai-essentials", title: "GenAI Essentials", sub: "School & college students", icon: "play" },
       { href: "/programs/ai-engineering", title: "AI Engineering", sub: "Graduates & early-career engineers", icon: "users" },

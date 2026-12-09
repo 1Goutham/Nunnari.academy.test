@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import Image from "next/image";
@@ -13,6 +13,7 @@ const sectionOf = (path: string) =>
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -95,7 +96,12 @@ export default function Header() {
                       type="button"
                       aria-expanded={openKey === item.key}
                       aria-controls={`m-${item.key}`}
-                      onClick={() => setOpenKey((k) => (k === item.key && performance.now() - hoverAt.current > 600 ? null : item.key))}
+                      onClick={(e) => {
+                        // desktop mouse click on a section with its own page (Programs) opens that page; hover still shows the menu
+                        if (item.href && isDesktop() && e.detail > 0) { setOpenKey(null); router.push(item.href); return; }
+                        setOpenKey((k) => (k === item.key && performance.now() - hoverAt.current > 600 ? null : item.key));
+                      }}
+                      onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpenKey(item.key); } }}
                     >
                       {item.label} <Icon name="chevron" />
                     </button>
@@ -107,6 +113,11 @@ export default function Header() {
                             <span><b>{l.title}</b><span>{l.sub}</span></span>
                           </Link>
                         ))}
+                        {item.href && (
+                          <Link className="menu__all" href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => { setOpenKey(null); setDrawer(false); }}>
+                            All {item.label.toLowerCase()} <Icon name="arrow" className="i--arrow" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </li>
